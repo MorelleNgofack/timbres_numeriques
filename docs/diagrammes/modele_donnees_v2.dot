@@ -1,0 +1,140 @@
+// Schéma entité-relation V2 — dossier d'analyse V2 (chapitre 15)
+// Fond beige = table créée ou modifiée en V6. PK = clé primaire, FK = clé étrangère.
+// Génération : dot -Tpng -Gdpi=150 modele_donnees_v2.dot -o modele_donnees_v2.png
+digraph ModeleV2 {
+    rankdir=TB;
+    graph [fontname="Arial", nodesep=0.3, ranksep=0.8, bgcolor="white", splines=true];
+    node  [shape=plain, fontname="Arial", fontsize=11];
+    edge  [fontname="Arial", fontsize=9, color="#6B3A2A", fontcolor="#6B3A2A", arrowhead=none];
+
+    pays [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>pays</b></font></td></tr>
+<tr><td align="left"><b>PK</b> id_pays</td></tr>
+<tr><td align="left">nom_pays</td></tr>
+<tr><td align="left">code_pays (unique)</td></tr>
+<tr><td align="left">continent</td></tr>
+<tr><td align="left">drapeau_url, date_ajout</td></tr>
+</table>>];
+
+    timbres [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A" bgcolor="#FFFDF8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>timbres</b> (modifiée)</font></td></tr>
+<tr><td align="left"><b>PK</b> id_timbre</td></tr>
+<tr><td align="left">titre, image_url, description</td></tr>
+<tr><td align="left">date_parution</td></tr>
+<tr><td align="left" bgcolor="#FFF0C8"><b>precision_date</b> (JOUR | ANNEE)</td></tr>
+<tr><td align="left">valeur, devise, est_disponible</td></tr>
+<tr><td align="left">statut (EN_ATTENTE | VALIDE | REJETE)</td></tr>
+<tr><td align="left"><b>FK</b> id_pays</td></tr>
+<tr><td align="left" bgcolor="#FFF0C8"><b>FK</b> source → sources</td></tr>
+<tr><td align="left">ref_externe (unique), source_url</td></tr>
+<tr><td align="left">licence, auteur, date_import</td></tr>
+<tr><td align="left">empreinte_image, empreinte_source</td></tr>
+</table>>];
+
+    sources [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>sources</b> (nouvelle)</font></td></tr>
+<tr><td align="left"><b>PK</b> code_source</td></tr>
+<tr><td align="left">nom_source, url_site</td></tr>
+<tr><td align="left">type_acces (API | SAISIE)</td></tr>
+<tr><td align="left">licence_defaut</td></tr>
+<tr><td align="left">conditions_utilisation</td></tr>
+<tr><td align="left">est_active, date_ajout</td></tr>
+</table>>];
+
+    soumissions [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>soumissions_timbres</b> (nouvelle)</font></td></tr>
+<tr><td align="left"><b>PK</b> id_soumission</td></tr>
+<tr><td align="left"><b>FK</b> id_utilisateur (NULL si anonymisée)</td></tr>
+<tr><td align="left">titre, description</td></tr>
+<tr><td align="left"><b>FK</b> id_pays</td></tr>
+<tr><td align="left">date_parution, precision_date</td></tr>
+<tr><td align="left">valeur, devise</td></tr>
+<tr><td align="left">image_chemin, empreinte_image</td></tr>
+<tr><td align="left">statut (EN_ATTENTE | ACCEPTEE | REFUSEE)</td></tr>
+<tr><td align="left">motif_refus</td></tr>
+<tr><td align="left">date_soumission, date_traitement</td></tr>
+<tr><td align="left"><b>FK</b> id_admin_traitement</td></tr>
+<tr><td align="left"><b>FK</b> id_timbre_cree</td></tr>
+</table>>];
+
+    utilisateurs [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>utilisateurs</b></font></td></tr>
+<tr><td align="left"><b>PK</b> id_utilisateur</td></tr>
+<tr><td align="left">nom, prenom, email (unique)</td></tr>
+<tr><td align="left">mot_de_passe (haché)</td></tr>
+<tr><td align="left">est_actif, photo_profil</td></tr>
+<tr><td align="left">date_inscription</td></tr>
+<tr><td align="left">jeton_souvenir, jeton_expiration</td></tr>
+</table>>];
+
+    jetons [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>jetons_api</b> (nouvelle)</font></td></tr>
+<tr><td align="left"><b>PK</b> id_jeton</td></tr>
+<tr><td align="left"><b>FK</b> id_utilisateur</td></tr>
+<tr><td align="left">jeton_hash (unique)</td></tr>
+<tr><td align="left">nom_appareil</td></tr>
+<tr><td align="left">date_creation, date_expiration</td></tr>
+<tr><td align="left">derniere_utilisation</td></tr>
+</table>>];
+
+    administrateurs [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>administrateurs</b></font></td></tr>
+<tr><td align="left"><b>PK</b> id_admin</td></tr>
+<tr><td align="left">nom, prenom, email (unique)</td></tr>
+<tr><td align="left">mot_de_passe (haché)</td></tr>
+<tr><td align="left">niveau_acces (1 admin | 2 super)</td></tr>
+<tr><td align="left">derniere_connexion, date_creation</td></tr>
+</table>>];
+
+    favoris [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>favoris</b></font></td></tr>
+<tr><td align="left"><b>PK</b> id_favori</td></tr>
+<tr><td align="left"><b>FK</b> id_utilisateur</td></tr>
+<tr><td align="left"><b>FK</b> id_timbre</td></tr>
+<tr><td align="left">date_ajout</td></tr>
+</table>>];
+
+    telechargements [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>telechargements</b></font></td></tr>
+<tr><td align="left"><b>PK</b> id_download</td></tr>
+<tr><td align="left"><b>FK</b> id_timbre</td></tr>
+<tr><td align="left"><b>FK</b> id_utilisateur (NULL possible)</td></tr>
+<tr><td align="left">date_download, adresse_ip</td></tr>
+<tr><td align="left">format_fichier</td></tr>
+</table>>];
+
+    exclues [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>references_exclues</b></font></td></tr>
+<tr><td align="left"><b>PK</b> id_exclusion</td></tr>
+<tr><td align="left">ref_externe (unique)</td></tr>
+<tr><td align="left">titre, motif, exclu_par</td></tr>
+<tr><td align="left">date_exclusion</td></tr>
+<tr><td align="left"><i>(sans clé étrangère)</i></td></tr>
+</table>>];
+
+    // Relations : taillabel côté parent, headlabel côté enfant
+    pays         -> timbres         [taillabel="1", headlabel="0..N"];
+    sources      -> timbres         [taillabel="0..1", headlabel="0..N", penwidth=2];
+    pays         -> soumissions     [taillabel="1", headlabel="0..N", penwidth=2];
+    utilisateurs -> soumissions     [taillabel="0..1", headlabel="0..N", penwidth=2];
+    administrateurs -> soumissions  [taillabel="0..1", headlabel="0..N", penwidth=2];
+    soumissions  -> timbres         [taillabel="0..1", headlabel="0..1", label="crée", penwidth=2];
+    utilisateurs -> jetons          [taillabel="1", headlabel="0..N", penwidth=2];
+    utilisateurs -> favoris         [taillabel="1", headlabel="0..N"];
+    timbres      -> favoris         [taillabel="1", headlabel="0..N"];
+    utilisateurs -> telechargements [taillabel="0..1", headlabel="0..N"];
+    timbres      -> telechargements [taillabel="1", headlabel="0..N"];
+
+    { rank=same; utilisateurs; administrateurs; }
+    { rank=same; favoris; telechargements; jetons; exclues; }
+}

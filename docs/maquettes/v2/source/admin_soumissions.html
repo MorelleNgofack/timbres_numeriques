@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../source/maquette.css">
+<style>.detail{display:flex;gap:14px}.detail .photo{width:230px;height:170px}.alerte{border:1px solid #c96;background:#fdf6e8;border-radius:4px;padding:8px;margin-bottom:10px}.alerte b{color:#864}.mini{display:flex;gap:8px;align-items:center;margin-top:6px}</style></head>
+<body><div class="cadre">
+  <div class="side" style="display:flex;flex-direction:column"><div class="logo">ADMIN — TIMBRES</div>
+    <div class="m">Dashboard</div><div class="m">Gestion des timbres</div><div class="m">Gestion des pays</div>
+    <div class="m">Utilisateurs</div><div class="m">Téléchargements</div><div class="m">Statistiques</div>
+    <div class="sep">DONNÉES</div><div class="m">Import multi-sources</div><div class="m">Validation des imports</div>
+    <div class="m on">Soumissions <span class="tag av" style="margin-left:4px">3</span></div><div class="m">Sources</div><div class="m">Sauvegardes</div>
+    <div style="margin-top:auto;border-top:1px solid #444955;padding-top:8px"><div style="font-size:10px;color:#8b8f99;margin:0 8px 6px">&#128100; Admin Démo</div><div class="m">Mon compte</div><div class="m">Voir le site</div><div class="m" style="color:#ff7b7b;font-weight:bold">&#x23FB; Déconnexion</div></div>
+  </div>
+  <div class="main">
+    <div class="top"><h1>Soumissions des utilisateurs</h1><div><span class="inp" style="display:inline-block;width:150px;margin:0">Statut : En attente ▾</span></div></div>
+    <div class="zone">
+      <div class="box" style="padding:0">
+        <table>
+          <tr><th>Photo</th><th>Titre</th><th>Pays</th><th>Parution</th><th>Valeur</th><th>Proposé par</th><th>Envoyé le</th><th>Doublons</th><th>Statut</th></tr>
+          <tr style="background:#fff6dd"><td><div class="img" style="width:28px;height:22px"></div></td><td><b>Atomium 1958</b></td><td>Belgique</td><td>1958</td><td>2,50 BEF</td><td>Marie D.</td><td>24/11/2026</td><td><span class="tag av">1 possible</span></td><td><span class="tag av">En attente</span></td></tr>
+          <tr><td><div class="img" style="width:28px;height:22px"></div></td><td>Château de Gruyères</td><td>Suisse</td><td>12/06/1985</td><td>0,50 CHF</td><td>Paul V.</td><td>23/11/2026</td><td><span class="tag ok">Aucun</span></td><td><span class="tag av">En attente</span></td></tr>
+          <tr><td><div class="img" style="width:28px;height:22px"></div></td><td>Mont Fuji</td><td>Japon</td><td>1949</td><td>24 JPY</td><td><i>compte supprimé</i></td><td>22/11/2026</td><td><span class="tag av">Image identique</span></td><td><span class="tag av">En attente</span></td></tr>
+        </table>
+      </div>
+      <div class="box">
+        <h2>Traiter la soumission « Atomium 1958 »</h2>
+        <div class="detail">
+          <div class="img photo">photo envoyée (agrandissable)</div>
+          <div class="col">
+            <div class="alerte"><b>Doublon possible (contrôle administratif, aucun rejet automatique)</b>
+              <div class="mini"><div class="img" style="width:34px;height:26px"></div> n°412 « Atomium — Exposition 58 » · Belgique · 1958 · 2,50 BEF
+                <span class="tag av">même pays, année, valeur et devise</span> <span class="btn">Comparer</span></div></div>
+            <div class="row">
+              <div class="col"><div class="lbl">Titre</div><div class="inp">Atomium 1958</div></div>
+              <div class="col"><div class="lbl">Pays</div><div class="inp">Belgique ▾</div></div>
+              <div class="col"><div class="lbl">Parution</div><div class="inp">1958 (année seule)</div></div>
+              <div class="col"><div class="lbl">Valeur / devise</div><div class="inp">2,50 BEF</div></div>
+            </div>
+            <div class="lbl">Motif du refus (obligatoire en cas de refus, visible par l'utilisateur)</div>
+            <div class="inp" style="height:40px">Ex. : timbre déjà présent dans le catalogue (n°412).</div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <span class="btn red">Refuser</span><span class="btn dark">Accepter et publier</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Accepter crée le timbre dans le catalogue (source « soumission », statut Validé) et copie la photo dans le dossier public. Refuser conserve la soumission avec son motif ; l'utilisateur le voit dans « Mes soumissions ».</p>
+    </div>
+  </div>
+</div></body></html>

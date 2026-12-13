@@ -1,0 +1,38 @@
+# ============================================================
+# Fichiers à ne JAMAIS envoyer sur GitHub
+# ============================================================
+
+# Sauvegardes de la base : vraies données (e-mails, mots de passe hachés)
+database/backups/
+# Réglages de cet ordinateur (dossier de sauvegarde choisi...)
+database/parametres.json
+# Caches des imports et compteur des essais de connexion de l'API
+database/cache/
+
+# Images téléchargées et photos envoyées (1,8 Go) : seules les
+# 8 images des timbres de démonstration sont gardées
+assets/uploads/timbres/*
+!assets/uploads/timbres/brandebourg.jpg
+!assets/uploads/timbres/christ.jpg
+!assets/uploads/timbres/fuji.jpg
+!assets/uploads/timbres/hassan2.jpg
+!assets/uploads/timbres/liberte.jpg
+!assets/uploads/timbres/marianne.jpg
+!assets/uploads/timbres/opera_sydney.jpg
+!assets/uploads/timbres/tour_eiffel.jpg
+assets/uploads/profils/*
+assets/uploads/soumissions/*
+!assets/uploads/soumissions/.htaccess
+
+# Documents de stage : noms de personnes, rapports d'autres étudiants
+*.docx
+*.pdf
+docs/comptes_rendus/
+docs/conception/
+docs/maquettes/source/
+
+# Fichiers parasites (Word ouvert, Mac, Python)
+~$*
+.DS_Store
+__pycache__/
+*.zip

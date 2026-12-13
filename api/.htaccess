@@ -1,0 +1,12 @@
+# API : seul index.php est une porte d'entrée ; les autres fichiers
+# PHP (réponses, contrôleurs) ne s'ouvrent pas directement (Apache).
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+<Files "index.php">
+    Require all granted
+</Files>
+
+# Certains Apache ne transmettent pas l'en-tête Authorization à PHP :
+# sans lui, l'application ne pourrait pas envoyer son jeton.
+SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1

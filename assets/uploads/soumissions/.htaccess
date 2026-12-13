@@ -1,0 +1,3 @@
+# Photos des soumissions : pas d'accès web direct
+# (affichées par index.php après contrôle des droits)
+Require all denied

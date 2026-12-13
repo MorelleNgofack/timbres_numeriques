@@ -1,0 +1,39 @@
+// Architecture technique V2 — dossier d'analyse V2 (chapitre 17)
+// Génération : dot -Tpng -Gdpi=150 architecture_v2.dot -o architecture_v2.png
+digraph Architecture {
+    rankdir=LR;
+    graph [fontname="Arial", nodesep=0.4, ranksep=0.8, bgcolor="white", compound=true];
+    node  [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#FAF3EB", color="#6B3A2A"];
+    edge  [fontname="Arial", fontsize=9, color="#6B3A2A", fontcolor="#333333"];
+
+    subgraph cluster_clients {
+        label="Clients"; style="rounded,dashed"; color="#999999";
+        navigateur [label="Navigateur web\n(visiteur, utilisateur,\nadministrateur)"];
+        flutter    [label="Application Flutter\nAndroid / iOS\n(utilisateur)", fillcolor="#FFF0C8"];
+    }
+
+    subgraph cluster_serveur {
+        label="Serveur PHP 8 (XAMPP / Laragon)"; style="rounded"; color="#6B3A2A";
+        index [label="index.php\nrouteur MVC\n(pages HTML, session + CSRF)"];
+        api   [label="api/index.php\nrouteur REST\n(JSON, jeton Bearer)", fillcolor="#FFF0C8"];
+        ctrl  [label="Contrôleurs web\n(Auth, Timbre, Admin,\nImport, Soumission…)"];
+        actrl [label="Contrôleurs API\n(auth, catalogue, favoris,\nsoumissions)", fillcolor="#FFF0C8"];
+        models[label="Modèles partagés (PDO)\nTimbre, Pays, Utilisateur, Favori,\nSoumission, Source, JetonApi"];
+        imp   [label="Connecteurs de sources\n(interface SourceExterne)\nCommonsImport, WikidataImport"];
+        stock [label="Fichiers\nassets/uploads (public)\nstockage/soumissions (privé)", shape=folder];
+    }
+
+    db  [label="MySQL / MariaDB\ntimbres_numeriques", shape=cylinder, fillcolor="#EDE3D9"];
+    ext [label="Sources externes\nWikimedia Commons, Wikidata…", fillcolor="#E6E6E6"];
+
+    navigateur -> index [label="HTTP(S)\nHTML"];
+    flutter    -> api   [label="HTTPS\nJSON + Authorization: Bearer"];
+    index -> ctrl;
+    api   -> actrl;
+    ctrl  -> models; actrl -> models;
+    ctrl  -> imp;
+    models -> db [label="PDO\nrequêtes préparées"];
+    imp   -> ext [label="HTTPS\nAPI publiques"];
+    ctrl  -> stock; actrl -> stock;
+    flutter -> db [style=invis];
+}

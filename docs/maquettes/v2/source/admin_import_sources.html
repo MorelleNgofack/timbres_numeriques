@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><link rel="stylesheet" href="../../source/maquette.css"></head>
+<body><div class="cadre">
+  <div class="side" style="display:flex;flex-direction:column"><div class="logo">ADMIN — TIMBRES</div>
+    <div class="m">Dashboard</div><div class="m">Gestion des timbres</div><div class="m">Gestion des pays</div>
+    <div class="m">Utilisateurs</div><div class="m">Téléchargements</div><div class="m">Statistiques</div>
+    <div class="sep">DONNÉES</div><div class="m on">Import multi-sources</div><div class="m">Validation des imports</div>
+    <div class="m">Soumissions</div><div class="m">Sources</div><div class="m">Sauvegardes</div>
+    <div style="margin-top:auto;border-top:1px solid #444955;padding-top:8px"><div style="font-size:10px;color:#8b8f99;margin:0 8px 6px">&#128100; Admin Démo</div><div class="m">Mon compte</div><div class="m">Voir le site</div><div class="m" style="color:#ff7b7b;font-weight:bold">&#x23FB; Déconnexion</div></div>
+  </div>
+  <div class="main">
+    <div class="top"><h1>Import depuis une source externe</h1><div><span class="btn">Gérer les sources</span></div></div>
+    <div class="zone">
+      <div class="box">
+        <div class="row" style="align-items:flex-end">
+          <div class="col"><div class="lbl">Source</div><div class="inp">Wikidata ▾  (Commons · Wikidata)</div></div>
+          <div class="col"><div class="lbl">Pays</div><div class="inp">Belgique ▾</div></div>
+          <div class="col"><div class="lbl">Mot-clé (facultatif)</div><div class="inp">Exposition</div></div>
+          <div style="margin-bottom:8px"><span class="btn dark">Afficher le catalogue</span></div>
+        </div>
+        <p class="note">Licence par défaut de la source : CC0 (données) — images : licence du fichier. Conditions d'utilisation affichées depuis la table « sources ».</p>
+      </div>
+      <div class="box" style="padding:0">
+        <div class="lot"><b>2 sélectionné(s)</b> · 186 résultats · page 1/4 <span class="btn dark" style="margin-left:auto">Importer la sélection</span><span class="btn">Importer tout</span></div>
+        <table>
+          <tr><th><span class="chk"></span></th><th>Img</th><th>Titre</th><th>Année</th><th>Valeur</th><th>Source / licence</th><th>Contrôle des doublons</th></tr>
+          <tr><td><span class="chk on"></span></td><td><div class="img" style="width:28px;height:22px"></div></td><td>Exposition universelle 1958</td><td>1958</td><td>2,50 BEF</td><td>Wikidata · CC0</td><td><span class="tag ok">Nouveau</span></td></tr>
+          <tr><td><span class="chk on"></span></td><td><div class="img" style="width:28px;height:22px"></div></td><td>Atomium</td><td>1958</td><td>2,50 BEF</td><td>Wikidata · CC BY-SA</td><td><span class="tag av">Doublon possible : n°412 (pays, année, valeur, devise)</span></td></tr>
+          <tr><td><span class="chk"></span></td><td><div class="img" style="width:28px;height:22px"></div></td><td>Roi Baudouin 1952</td><td>1952</td><td>1,75 BEF</td><td>Wikidata · CC0</td><td><span class="tag av">Image identique à n°87 (autre source)</span></td></tr>
+          <tr><td><span class="chk off"></span></td><td><div class="img" style="width:28px;height:22px"></div></td><td>Lion héraldique</td><td>1951</td><td>0,90 BEF</td><td>Wikidata · CC0</td><td><span class="tag ko">Déjà importé (même référence) — bloqué</span></td></tr>
+          <tr><td><span class="chk off"></span></td><td><div class="img" style="width:28px;height:22px"></div></td><td>Congo belge 1955</td><td>1955</td><td>—</td><td>Wikidata · CC0</td><td><span class="tag ko">Exclu (supprimé auparavant) — bloqué</span></td></tr>
+        </table>
+      </div>
+      <p class="note">Orange = doublon possible : l'administrateur décide (importer quand même ou ignorer). Rouge = doublon certain (même référence chez la même source, ou référence exclue) : bloqué. Les timbres importés restent « En attente » jusqu'à la validation.</p>
+    </div>
+  </div>
+</div></body></html>

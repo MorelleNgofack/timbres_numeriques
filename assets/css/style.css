@@ -1,0 +1,476 @@
+/* ============================================================
+   Boutique de Timbres Numériques — Feuille de style principale
+   Site public : maquettes 7.1 à 7.7 du dossier d'analyse
+   Panel admin : voir la section « PANEL D'ADMINISTRATION »
+   ============================================================ */
+
+:root {
+    --encre:        #24262b;
+    --encre-2:      #5c606a;
+    --encre-3:      #8b8f99;
+    --bordure:      #e2e3e6;
+    --fond:         #ffffff;
+    --fond-gris:    #f3f3f4;
+    --fond-image:   #ececee;
+    --hero:         #eef1f5;
+    --sombre:       #2f3136;
+    --marque:       #6b3a2a;   /* brun du dossier d'analyse */
+    --succes:       #1e7b34;
+    --rayon:        .4rem;
+}
+
+body {
+    background: var(--fond);
+    color: var(--encre);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+body.site { display: flex; flex-direction: column; min-height: 100vh; }
+body.site > main { flex: 1; }
+a { color: var(--encre); }
+a:hover { color: var(--marque); }
+
+.conteneur { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+/* ---- Boutons (maquettes : bouton sombre / bouton contour) ---- */
+.btn-sombre { background: var(--sombre); border: 1px solid var(--sombre); color: #fff; }
+.btn-sombre:hover, .btn-sombre:focus { background: #17181b; border-color: #17181b; color: #fff; }
+.btn-contour { background: #fff; border: 1px solid #b9bcc3; color: var(--encre); }
+.btn-contour:hover { border-color: var(--sombre); color: var(--encre); background: var(--fond-gris); }
+.btn-pilule { border-radius: 2rem; padding-left: 1.2rem; padding-right: 1.2rem; }
+
+/* ---- En-tête ---- */
+.site-entete { background: var(--fond-gris); border-bottom: 1px solid var(--bordure); }
+.site-entete .conteneur { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--encre); font-weight: 700; }
+.logo:hover { color: var(--encre); }
+.logo .pastille-logo {
+    width: 34px; height: 34px; border-radius: .3rem; background: var(--marque); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 1.05rem;
+}
+.nav-site-zone { margin: 0 auto; }
+.nav-site { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.nav-site a {
+    display: block; padding: .45rem .8rem; text-decoration: none; color: var(--encre-2);
+    border-bottom: 2px solid transparent;
+}
+.nav-site a:hover { color: var(--encre); }
+.nav-site a.actif { color: var(--encre); font-weight: 600; border-bottom-color: var(--encre); }
+.actions-entete { display: flex; align-items: center; gap: .5rem; }
+.avatar {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid #b9bcc3; background: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: .78rem;
+    font-weight: 600; color: var(--encre-2); object-fit: cover; flex-shrink: 0;
+}
+.avatar.grand { width: 84px; height: 84px; font-size: 1.5rem; }
+.menu-utilisateur { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--encre); }
+
+/* ---- Pied de page ---- */
+.site-pied { background: var(--sombre); color: #c9ccd3; font-size: .85rem; padding: 1.4rem 0; margin-top: 3rem; text-align: center; }
+.site-pied a { color: #c9ccd3; text-decoration: none; }
+.site-pied a:hover { color: #fff; text-decoration: underline; }
+
+/* ---- Titres de section (trait sous le titre, maquette 7.1) ---- */
+.titre-section { font-size: 1.15rem; font-weight: 700; margin: 2.2rem 0 1.2rem; }
+.titre-section::after { content: ''; display: block; width: 56px; height: 3px; background: var(--encre); margin-top: .45rem; }
+
+/* ---- Bannière d'accueil (maquette 7.1) ---- */
+.hero { background: var(--hero); padding: 3.2rem 0 3rem; text-align: center; border-bottom: 1px solid var(--bordure); }
+.hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 700; margin-bottom: .6rem; }
+.hero p { color: var(--encre-2); margin-bottom: 1.4rem; }
+
+/* ---- Carte timbre (maquettes 7.1 / 7.2 / 7.3) ---- */
+.carte-timbre {
+    border: 1px solid var(--bordure); border-radius: var(--rayon); padding: .75rem;
+    height: 100%; display: flex; flex-direction: column; background: #fff;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+.carte-timbre:hover { box-shadow: 0 .5rem 1.2rem rgba(0,0,0,.08); transform: translateY(-2px); }
+.carte-timbre .visuel {
+    background: var(--fond-image); border-radius: .25rem; aspect-ratio: 4 / 3;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: .75rem;
+}
+.carte-timbre .visuel img { width: 100%; height: 100%; object-fit: contain; }
+.carte-timbre .titre { font-weight: 700; font-size: .95rem; margin-bottom: .15rem; text-decoration: none; color: var(--encre); }
+.carte-timbre .titre:hover { color: var(--marque); }
+.carte-timbre .meta { color: var(--encre-2); font-size: .82rem; }
+.carte-timbre .valeur { font-size: .9rem; margin: .25rem 0 .7rem; }
+.carte-timbre .btn { margin-top: auto; }
+.carte-mini .visuel { aspect-ratio: 4 / 3; }
+.carte-mini .titre { font-weight: 500; font-size: .88rem; }
+
+/* ---- Un timbre par ligne : image à gauche, informations à droite ---- */
+/* (accueil, catalogue, Mes favoris) */
+.liste-timbres { display: flex; flex-direction: column; gap: 1rem; }
+.ligne-timbre {
+    display: flex; gap: 1.25rem; align-items: flex-start; background: #fff;
+    border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 1rem;
+    position: relative;        /* la case à cocher se place sur l'image */
+}
+.ligne-timbre .visuel {
+    flex: 0 0 220px; aspect-ratio: 1 / 1; background: var(--fond-image); border-radius: .25rem;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; padding: .5rem;
+}
+.ligne-timbre .visuel img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ligne-timbre .infos { flex: 1; min-width: 0; }
+.ligne-timbre .titre { display: inline-block; font-weight: 700; font-size: 1.1rem; color: var(--encre); text-decoration: none; margin-bottom: .2rem; }
+.ligne-timbre .titre:hover { color: var(--marque); }
+.ligne-timbre .pays { display: flex; align-items: center; gap: .4rem; color: var(--encre-2); font-size: .9rem; margin-bottom: .5rem; }
+.ligne-timbre .details { display: grid; grid-template-columns: max-content 1fr; gap: .1rem .8rem; font-size: .9rem; margin-bottom: .6rem; }
+.ligne-timbre .details dt { font-weight: 400; color: var(--encre-2); }
+.ligne-timbre .details dd { font-weight: 700; margin: 0; }
+.ligne-timbre .description {     /* 4 lignes au plus : le texte complet est sur la fiche */
+    color: var(--encre-2); font-size: .9rem; margin-bottom: .4rem;
+    display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ligne-timbre .credit { color: var(--encre-3); font-size: .8rem; margin-bottom: .7rem; }
+.ligne-timbre .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+/* Sélection de plusieurs timbres (catalogue) */
+.ligne-timbre .case-selection {
+    position: absolute; top: 1.4rem; left: 1.4rem; width: 1.3rem; height: 1.3rem; margin: 0;
+    z-index: 1; cursor: pointer; box-shadow: 0 0 0 3px #fff;
+}
+.ligne-timbre:has(.case-selection:checked) { border-color: var(--sombre); box-shadow: 0 0 0 1px var(--sombre); }
+.barre-selection {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+    background: var(--fond-gris); border: 1px solid var(--bordure); border-radius: var(--rayon);
+    padding: .6rem .9rem; margin-bottom: 1rem; font-size: .9rem;
+}
+.barre-selection .message-ok { color: var(--succes); font-size: .85rem; }
+@media (min-width: 992px) {     /* grand écran : la barre reste visible pendant le défilement */
+    .barre-selection { position: sticky; top: 0; z-index: 10; }
+}
+.ligne-timbre .message-ok { color: var(--succes); font-size: .85rem; }
+@media (max-width: 575.98px) {
+    .ligne-timbre { flex-direction: column; }
+    .ligne-timbre .visuel { flex-basis: auto; width: 100%; aspect-ratio: 4 / 3; }
+}
+
+/* ---- Accès rapide par pays (maquette 7.1) ---- */
+.tuile-pays {
+    display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 64px;
+    border: 1px solid var(--bordure); border-radius: var(--rayon); text-decoration: none;
+    color: var(--encre); padding: .6rem; text-align: center; height: 100%;
+}
+.tuile-pays:hover { border-color: var(--sombre); color: var(--encre); background: var(--fond-gris); }
+.tuile-pays.tous { border-style: dashed; color: var(--encre-2); }
+
+/* ---- Drapeau (vignette) ---- */
+.drapeau {
+    width: 40px; height: 28px; border: 1px solid var(--bordure); border-radius: .2rem;
+    background: var(--fond-image); object-fit: cover; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center; font-size: .65rem; color: var(--encre-3);
+}
+.drapeau.petit { width: 22px; height: 16px; }
+
+/* ---- Catalogue : panneau de filtres (maquette 7.2) ---- */
+.panneau-filtres { border: 1px solid var(--bordure); border-radius: var(--rayon); background: #fafafb; padding: 1rem; }
+.panneau-filtres h2 { font-size: .95rem; font-weight: 700; margin-bottom: .8rem; }
+.panneau-filtres .groupe { padding-bottom: .8rem; margin-bottom: .8rem; border-bottom: 1px solid var(--bordure); }
+.panneau-filtres .groupe:last-of-type { border-bottom: 0; }
+.panneau-filtres .libelle-groupe { font-size: .85rem; color: var(--encre-2); margin-bottom: .35rem; }
+.panneau-filtres .form-check { font-size: .88rem; margin-bottom: .15rem; }
+.panneau-filtres .liste-defilante { max-height: 190px; overflow-y: auto; }
+.form-check-input:checked { background-color: var(--sombre); border-color: var(--sombre); }
+
+/* ---- Pagination (maquettes 7.2 / 7.6) ---- */
+.pagination-site .page-link { color: var(--encre); border-radius: .25rem !important; margin: 0 2px; min-width: 34px; text-align: center; }
+.pagination-site .active .page-link { background: var(--sombre); border-color: var(--sombre); color: #fff; }
+
+/* ---- Détail d'un timbre (maquette 7.3) ---- */
+.fil-ariane { font-size: .85rem; color: var(--encre-2); margin: 1.2rem 0; }
+.fil-ariane a { color: var(--encre-2); text-decoration: none; }
+.fil-ariane a:hover { text-decoration: underline; }
+.grande-image {
+    background: var(--fond-image); border-radius: var(--rayon); aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center; padding: 1.2rem;
+}
+.grande-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.infos-timbre dt { font-weight: 400; color: var(--encre-2); }
+.infos-timbre dd { font-weight: 700; }
+.en-ligne { color: var(--succes); }
+
+/* ---- Connexion / inscription (maquettes 7.4 / 7.5) ---- */
+.page-auth { background: #fff; padding: 3rem 16px; }
+.carte-auth { max-width: 440px; margin: 0 auto; border: 1px solid var(--bordure); border-radius: .5rem; padding: 2rem; }
+.carte-auth.large { max-width: 500px; }
+.carte-auth h1 { font-size: 1.4rem; font-weight: 700; text-align: center; margin-bottom: .2rem; }
+.carte-auth .sous-titre { text-align: center; color: var(--encre-2); font-size: .9rem; margin-bottom: 1.5rem; }
+.carte-auth .bas { border-top: 1px solid var(--bordure); margin-top: 1.5rem; padding-top: 1.2rem; text-align: center; font-size: .9rem; color: var(--encre-2); }
+.carte-auth .bas a { font-weight: 700; color: var(--encre); }
+.form-label { font-size: .88rem; }
+
+/* ---- Page pays (maquette 7.6) ---- */
+.onglets-continents { display: flex; flex-wrap: wrap; gap: .5rem; }
+.onglets-continents a {
+    border: 1px solid #c9ccd3; border-radius: 2rem; padding: .35rem 1.1rem; text-decoration: none;
+    color: var(--encre-2); font-size: .9rem;
+}
+.onglets-continents a:hover { border-color: var(--sombre); color: var(--encre); }
+.onglets-continents a.actif { background: var(--sombre); border-color: var(--sombre); color: #fff; }
+.recherche-pilule { position: relative; }
+.recherche-pilule input { border-radius: 2rem; padding-left: 2.2rem; }
+.recherche-pilule .bi { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--encre-2); }
+.carte-pays {
+    display: flex; gap: .8rem; align-items: flex-start; border: 1px solid var(--bordure); border-radius: var(--rayon);
+    padding: 1rem; min-height: 92px; text-decoration: none; color: var(--encre); height: 100%;
+}
+.carte-pays:hover { border-color: var(--sombre); color: var(--encre); background: #fafafb; }
+.carte-pays .nom { font-weight: 700; }
+.carte-pays .nb { color: var(--encre-2); font-size: .82rem; }
+
+/* ---- Espace utilisateur (maquette 7.7) ---- */
+.espace { display: flex; min-height: calc(100vh - 64px); }
+.espace-menu { width: 240px; flex-shrink: 0; border-right: 1px solid var(--bordure); padding: 1.6rem 1rem; }
+.espace-menu .identite { text-align: center; margin-bottom: 1.5rem; }
+.espace-menu .identite .nom { font-weight: 700; margin-top: .6rem; }
+.espace-menu .identite .email { color: var(--encre-2); font-size: .82rem; word-break: break-all; }
+.espace-menu nav a {
+    display: flex; align-items: center; gap: .55rem; padding: .55rem .75rem; border-radius: .3rem;
+    text-decoration: none; color: var(--encre); font-size: .92rem; margin-bottom: 2px;
+}
+.espace-menu nav a:hover { background: var(--fond-gris); }
+.espace-menu nav a.actif { background: var(--fond-gris); font-weight: 700; }
+.espace-menu nav a.danger { color: #b42318; }
+.espace-menu nav hr { margin: .8rem 0; }
+.espace-contenu { flex: 1; min-width: 0; padding: 1.6rem 2rem; }
+.espace-contenu h1 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+.espace-contenu h2 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 .8rem; }
+.carte-profil { border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 1.2rem 1.4rem; }
+.carte-profil .lib { color: var(--encre-2); font-size: .82rem; }
+.carte-profil .val { font-weight: 700; margin-bottom: .8rem; }
+.table-site { font-size: .9rem; }
+.table-site thead th { background: var(--fond-gris); font-weight: 600; border-bottom: 0; }
+
+/* ---- Pages texte (À propos / Contact) ---- */
+.page-texte { max-width: 760px; }
+.page-texte h1 { font-size: 1.6rem; font-weight: 700; margin: 2rem 0 1rem; }
+
+/* ---- Responsive ---- */
+@media (max-width: 991.98px) {
+    .nav-site-zone { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+    .actions-entete { margin-left: auto; }
+    .espace { flex-direction: column; }
+    .espace-menu { width: 100%; border-right: 0; border-bottom: 1px solid var(--bordure); padding: 1rem; }
+    .espace-menu .identite { display: flex; align-items: center; gap: .8rem; text-align: left; margin-bottom: .8rem; }
+    .espace-menu .identite .avatar.grand { width: 52px; height: 52px; font-size: 1rem; }
+    .espace-menu nav { display: flex; gap: .25rem; overflow-x: auto; }
+    .espace-menu nav a { white-space: nowrap; }
+    .espace-menu nav hr { display: none; }
+    .espace-contenu { padding: 1.2rem 16px; }
+}
+@media (max-width: 575.98px) {
+    .carte-auth { padding: 1.4rem; }
+    .hero { padding: 2.2rem 0; }
+}
+
+/* ============================================================
+   PANEL D'ADMINISTRATION — maquettes 7.8 à 7.10
+   Barre latérale sombre + barre de titre claire
+   ============================================================ */
+:root {
+    --admin-sidebar:       #2b2f38;
+    --admin-sidebar-actif: #3c414d;
+    --admin-sidebar-texte: #c9ccd3;
+    --admin-fond:          #f6f6f7;
+    --admin-surface:       #ffffff;
+    --admin-bordure:       #e2e3e6;
+    --admin-entete-table:  #efeff1;
+    --admin-encre:         #24262b;
+    --admin-encre-2:       #5c606a;
+    --admin-sombre:        #2f3136;
+}
+
+body.admin { background: var(--admin-fond); color: var(--admin-encre); }
+
+.admin-shell { display: flex; min-height: 100vh; }
+
+/* ---- Barre latérale ---- */
+.admin-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--admin-sidebar);
+    color: var(--admin-sidebar-texte);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem .9rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+.admin-logo {
+    display: block;
+    background: var(--admin-sidebar-actif);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-align: center;
+    padding: .7rem .5rem;
+    border-radius: .3rem;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    font-size: .9rem;
+}
+.admin-logo:hover { color: #fff; }
+.admin-nav { list-style: none; margin: 0; padding: 0; }
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--admin-sidebar-texte);
+    text-decoration: none;
+    padding: .55rem .75rem;
+    border-radius: .3rem;
+    font-size: .92rem;
+    margin-bottom: 2px;
+}
+.admin-nav a:hover { background: rgba(255,255,255,.06); color: #fff; }
+.admin-nav a.actif { background: var(--admin-sidebar-actif); color: #fff; font-weight: 600; }
+.admin-nav .badge { margin-left: auto; }
+.admin-nav-titre {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #8b8f99;
+    margin: 1rem .75rem .35rem;
+}
+.admin-sidebar-bas { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.08); }
+.admin-sidebar-bas small { display: block; color: #8b8f99; padding: 0 .75rem .5rem; }
+
+/* ---- Zone principale ---- */
+.admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.admin-topbar {
+    background: #f1f1f2;
+    border-bottom: 1px solid var(--admin-bordure);
+    padding: .9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.admin-topbar h1 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.admin-content { padding: 1.5rem; }
+
+/* ---- Composants ---- */
+.btn-admin { background: var(--admin-sombre); color: #fff; border: 1px solid var(--admin-sombre); }
+.btn-admin:hover, .btn-admin:focus { background: #17181b; color: #fff; }
+.btn-admin:disabled { background: #8b8f99; border-color: #8b8f99; color: #fff; }
+
+.admin-carte {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-bordure);
+    border-radius: .4rem;
+}
+.admin-carte-titre { font-weight: 700; font-size: .95rem; padding: .9rem 1rem .25rem; margin: 0; }
+
+.admin-kpi { padding: 1rem 1.1rem; height: 100%; }
+.admin-kpi .libelle { color: var(--admin-encre-2); font-size: .82rem; }
+.admin-kpi .valeur  { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin-top: .2rem; }
+.admin-kpi .valeur.texte { font-size: 1.15rem; }
+
+.admin-filtres { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.admin-filtres .recherche { flex: 1 1 260px; max-width: 360px; }
+.admin-filtres .recherche input { border-radius: 2rem; padding-left: 2.1rem; }
+.admin-filtres .recherche { position: relative; }
+.admin-filtres .recherche .bi {
+    position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--admin-encre-2);
+}
+.admin-filtres .form-select { width: auto; min-width: 150px; }
+
+.table-admin { margin: 0; font-size: .9rem; }
+.table-admin thead th {
+    background: var(--admin-entete-table);
+    color: var(--admin-encre);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: .82rem;
+    border-bottom: 1px solid var(--admin-bordure);
+    white-space: nowrap;
+}
+.table-admin td { vertical-align: middle; }
+
+/* En-tête de colonne avec flèche de classement (liste admin) */
+.btn-entete-tri {
+    background: none; border: 0; padding: 0; font: inherit; color: inherit;
+    display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap;
+}
+.btn-entete-tri .bi { font-size: .7rem; color: var(--admin-encre-2); }
+.btn-entete-tri:hover .bi, .btn-entete-tri.actif .bi { color: var(--admin-encre); }
+.btn-entete-tri.actif { text-decoration: underline; text-underline-offset: 3px; }
+.entete-tri .dropdown-menu { font-size: .85rem; }
+.table-admin .miniature {
+    width: 44px; height: 44px; object-fit: cover;
+    border-radius: .25rem; border: 1px solid var(--admin-bordure); background: #eee;
+}
+.table-admin .col-check { width: 36px; }
+.table-admin .actions { white-space: nowrap; text-align: right; }
+.btn-icone {
+    border: 0; background: transparent; color: var(--admin-encre-2);
+    padding: .25rem .4rem; border-radius: .25rem; line-height: 1;
+}
+.btn-icone:hover { background: var(--admin-entete-table); color: var(--admin-encre); }
+.btn-icone.danger:hover { color: #b42318; background: #fdecea; }
+
+/* Barre d'outils de table : sauvegarde / restauration / vidage */
+.outils-table {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+    padding: .6rem .9rem; border-top: 1px solid var(--admin-bordure);
+    background: #fafafb; font-size: .85rem; border-radius: 0 0 .4rem .4rem;
+}
+.outils-table .info { color: var(--admin-encre-2); margin-right: auto; }
+
+/* Barre d'actions groupées (apparaît quand des lignes sont cochées) */
+.barre-lot {
+    display: none; align-items: center; gap: .6rem;
+    padding: .55rem .9rem; background: #fff8e6; border-bottom: 1px solid #f3dfa6; font-size: .88rem;
+}
+.barre-lot.visible { display: flex; }
+
+/* Statuts d'import / doublons : toujours icône + libellé */
+.statut { display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 600;
+          padding: .15rem .5rem; border-radius: 1rem; white-space: nowrap; }
+.statut-ok      { background: #e7f6e7; color: #0b6b0b; }
+.statut-attente { background: #fff4d6; color: #7a5300; }
+.statut-bloque  { background: #fdecea; color: #a1281f; }
+.statut-info    { background: #eef0f3; color: #474b55; }
+
+.import-resultat img { width: 100%; height: 150px; object-fit: contain; background: #f2f2f3; border-radius: .3rem; }
+.import-resultat.bloque { opacity: .6; }
+.import-resultat .card-body { font-size: .85rem; }
+.import-resultat .form-check-input { width: 1.25em; height: 1.25em; }
+
+.pagination-admin .page-link { color: var(--admin-encre); }
+.pagination-admin .active .page-link { background: var(--admin-sombre); border-color: var(--admin-sombre); color: #fff; }
+
+.graphique { position: relative; height: 260px; }
+.legende { list-style: none; padding: 0; margin: 0; font-size: .85rem; }
+.legende li { display: flex; align-items: center; gap: .5rem; padding: .2rem 0; }
+.legende .pastille { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.legende .nb { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--admin-encre-2); }
+
+@media (max-width: 991.98px) {
+    .admin-shell { flex-direction: column; }
+    .admin-sidebar { width: 100%; height: auto; position: static; padding: .75rem 1rem; }
+    .admin-logo { margin-bottom: .75rem; }
+    .admin-nav { display: flex; overflow-x: auto; gap: .25rem; }
+    .admin-nav a { white-space: nowrap; margin: 0; }
+    .admin-nav-titre, .admin-sidebar-bas small { display: none; }
+    .admin-sidebar-bas { display: flex; gap: .25rem; padding-top: .5rem; margin-top: .5rem; }
+    .admin-content { padding: 1rem; }
+    .admin-topbar { padding: .75rem 1rem; }
+}
+
+/* Œil d'affichage du mot de passe (ajouté par main.js) */
+.champ-mdp { position: relative; }
+.champ-mdp .form-control { padding-right: 2.75rem; }
+.was-validated .champ-mdp .form-control { background-image: none; }
+.btn-oeil {
+    position: absolute; top: 50%; right: .5rem; transform: translateY(-50%);
+    border: 0; background: none; padding: .25rem .4rem; line-height: 1;
+    color: #6c757d; border-radius: .25rem;
+}
+.btn-oeil:hover { color: #212529; }
+.btn-oeil:focus-visible { outline: 2px solid #6c757d; outline-offset: 1px; }
+/* Edge affiche son propre œil : on garde seulement le nôtre */
+.champ-mdp input::-ms-reveal, .champ-mdp input::-ms-clear { display: none; }

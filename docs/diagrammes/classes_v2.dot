@@ -1,0 +1,109 @@
+// Diagramme de classes (simplifié) — dossier d'analyse V2 (chapitre 16)
+// Fond beige = classe à créer. Seules les méthodes utiles à la V2 sont listées.
+// Génération : dot -Tpng -Gdpi=150 classes_v2.dot -o classes_v2.png
+digraph Classes {
+    rankdir=BT;
+    graph [fontname="Arial", nodesep=0.3, ranksep=0.7, bgcolor="white"];
+    node  [shape=plain, fontname="Arial", fontsize=9];
+    edge  [fontname="Arial", fontsize=8, color="#555555"];
+
+    Model [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><i>«abstract»</i><br/><b>Model</b></font></td></tr>
+<tr><td align="left"># db : PDO<br align="left"/># table, pk : string<br align="left"/></td></tr>
+<tr><td align="left" sides="t">+ findAll(), findById(id)<br align="left"/>+ deleteById(id), count()<br align="left"/>+ findPage(page, parPage)<br align="left"/></td></tr>
+</table>>];
+
+    Timbre [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>Timbre</b> (modifiée)</font></td></tr>
+<tr><td align="left">+ findPublic(id)<br align="left"/>+ findCatalogue(filtres, page)<br align="left"/>+ findParEmpreinte(sha1)<br align="left"/>+ findParTitre(titre, idPays)<br align="left"/>+ creerDepuisImport(data)<br align="left"/><font color="#8A4B00">+ findDoublonsPotentiels(candidat)</font><br align="left"/><font color="#8A4B00">+ creerDepuisSoumission(soumission)</font><br align="left"/></td></tr>
+</table>>];
+
+    Utilisateur [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>Utilisateur</b></font></td></tr>
+<tr><td align="left">+ inscrire(), authentifier()<br align="left"/>+ toggleActif(id)<br align="left"/>+ changerMotDePasse(id, mdp)<br align="left"/>+ supprimerPlusieurs(ids)<br align="left"/></td></tr>
+</table>>];
+
+    Favori [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>Favori</b></font></td></tr>
+<tr><td align="left">+ estFavori(u, t)<br align="left"/>+ basculer(u, t)<br align="left"/>+ findParUtilisateur(u)<br align="left"/></td></tr>
+</table>>];
+
+    Pays [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>Pays</b> / <b>Admin</b> / …</font></td></tr>
+<tr><td align="left">(inchangées)<br align="left"/></td></tr>
+</table>>];
+
+    Soumission [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>Soumission</b> (nouvelle)</font></td></tr>
+<tr><td align="left">table = soumissions_timbres<br align="left"/></td></tr>
+<tr><td align="left" sides="t">+ creer(idUtilisateur, donnees, image)<br align="left"/>+ findParUtilisateur(u)<br align="left"/>+ findPourUtilisateur(id, u)<br align="left"/>+ findEnAttente()<br align="left"/>+ accepter(id, idAdmin) : idTimbre<br align="left"/>+ refuser(id, idAdmin, motif)<br align="left"/></td></tr>
+</table>>];
+
+    Source [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>Source</b> (nouvelle)</font></td></tr>
+<tr><td align="left">table = sources<br align="left"/></td></tr>
+<tr><td align="left" sides="t">+ findActives()<br align="left"/>+ findParCode(code)<br align="left"/>+ basculerActive(code)<br align="left"/></td></tr>
+</table>>];
+
+    JetonApi [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>JetonApi</b> (nouvelle)</font></td></tr>
+<tr><td align="left">table = jetons_api<br align="left"/></td></tr>
+<tr><td align="left" sides="t">+ creer(idUtilisateur, appareil) : jeton<br align="left"/>+ verifier(jeton) : utilisateur|false<br align="left"/>+ revoquer(jeton)<br align="left"/>+ revoquerTous(idUtilisateur)<br align="left"/></td></tr>
+</table>>];
+
+    SourceExterne [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><i>«interface»</i><br/><b>SourceExterne</b> (nouvelle)</font></td></tr>
+<tr><td align="left">+ code() : string<br align="left"/>+ rechercher(codePays, motCle, page) : array<br align="left"/>+ compter(codePays, motCle) : int<br align="left"/>+ telechargerImage(candidat) : array<br align="left"/></td></tr>
+</table>>];
+
+    CommonsImport [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>CommonsImport</b> (adaptée)</font></td></tr>
+<tr><td align="left">code() = "commons"<br align="left"/>+ analyserDoublons(candidats)<br align="left"/>+ importer(candidat, idPays)<br align="left"/></td></tr>
+</table>>];
+
+    WikidataImport [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>WikidataImport</b> (nouvelle)</font></td></tr>
+<tr><td align="left">code() = "wikidata"<br align="left"/>requêtes SPARQL<br align="left"/></td></tr>
+</table>>];
+
+    ApiControleur [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>ApiControleur</b> (nouvelle)</font></td></tr>
+<tr><td align="left">- utilisateur : array|null<br align="left"/></td></tr>
+<tr><td align="left" sides="t">+ repondre(code, donnees)<br align="left"/>+ erreur(code, message)<br align="left"/>+ exigerJeton() : array<br align="left"/>+ lireJson() : array<br align="left"/></td></tr>
+</table>>];
+
+    SoumissionController [label=<
+<table border="1" cellborder="0" cellspacing="0" cellpadding="2" color="#6B3A2A" bgcolor="#FFF0C8">
+<tr><td bgcolor="#6B3A2A"><font color="white"><b>SoumissionController</b> (nouvelle, web)</font></td></tr>
+<tr><td align="left">+ mesSoumissions(), proposer()<br align="left"/>+ image(id)<br align="left"/>+ adminListe(), adminTraiter()<br align="left"/></td></tr>
+</table>>];
+
+    // Héritage (triangle vide)
+    edge [arrowhead=empty, style=solid];
+    Timbre -> Model; Utilisateur -> Model; Favori -> Model; Pays -> Model;
+    Soumission -> Model; Source -> Model; JetonApi -> Model;
+
+    // Réalisation d'interface (pointillés + triangle vide)
+    edge [arrowhead=empty, style=dashed];
+    CommonsImport -> SourceExterne; WikidataImport -> SourceExterne;
+
+    // Dépendances (utilise)
+    edge [arrowhead=vee, style=dashed, color="#999999", label="utilise"];
+    ApiControleur -> JetonApi; ApiControleur -> Soumission; ApiControleur -> Favori;
+    SoumissionController -> Soumission;
+    Soumission -> Timbre [label="accepter()"];
+    CommonsImport -> Timbre;
+    SourceExterne -> Source [label="paramètres"];
+}

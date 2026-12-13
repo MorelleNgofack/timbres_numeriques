@@ -1,0 +1,47 @@
+/* Maquettes fil de fer de l'application mobile (dossier V2, chapitre 19)
+   Même palette que maquette.css (figures 7.x) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #333; background: #fff; width: 1100px; padding: 14px 20px; }
+.ecrans { display: flex; gap: 34px; justify-content: center; }
+.bloc { text-align: center; }
+.bloc .titre-ecran { font-weight: bold; font-size: 12px; margin-top: 8px; color: #6B3A2A; }
+.tel { width: 300px; height: 600px; border: 2px solid #555; border-radius: 26px; padding: 10px 8px; background: #fafafa; display: flex; flex-direction: column; text-align: left; }
+.ecran { flex: 1; background: #fff; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+.etat { height: 14px; font-size: 8px; color: #999; padding: 1px 8px; display: flex; justify-content: space-between; }
+.barre { background: #6B3A2A; color: #fff; padding: 9px 10px; font-weight: bold; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+.barre .ico { font-weight: normal; font-size: 11px; }
+.contenu { flex: 1; padding: 10px; overflow: hidden; }
+.nav { border-top: 1px solid #ccc; display: flex; justify-content: space-around; padding: 6px 0 4px; font-size: 8.5px; color: #777; text-align: center; }
+.nav div.on { color: #6B3A2A; font-weight: bold; }
+.nav .i { display: block; font-size: 13px; }
+.lbl { color: #666; font-size: 9.5px; margin: 6px 0 3px; }
+.inp { border: 1px solid #aaa; border-radius: 4px; height: 26px; padding: 6px 8px; color: #999; font-size: 10px; }
+.inp.oblig::after { content: " *"; color: #b33; }
+.btn { display: block; text-align: center; border: 1px solid #999; border-radius: 4px; padding: 8px; background: #fff; font-size: 10.5px; margin-top: 8px; }
+.btn.dark { background: #6B3A2A; color: #fff; border-color: #6B3A2A; }
+.btn.lien { border: none; color: #6B3A2A; text-decoration: underline; padding: 4px; }
+.row { display: flex; gap: 6px; }
+.col { flex: 1; }
+.img { background: #e3e3e3; color: #999; display: flex; align-items: center; justify-content: center; font-size: 9px; border-radius: 3px; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+.chip { border: 1px solid #aaa; border-radius: 10px; padding: 2px 7px; font-size: 9px; }
+.chip.on { background: #6B3A2A; color: #fff; border-color: #6B3A2A; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.carte { border: 1px solid #ccc; border-radius: 4px; padding: 5px; font-size: 9px; }
+.carte b { display: block; margin-top: 4px; font-size: 9.5px; }
+.ligne { display: flex; justify-content: space-between; border-bottom: 1px solid #e5e5e5; padding: 5px 0; font-size: 10px; }
+.ligne span:first-child { color: #777; }
+.tag { display: inline-block; border: 1px solid #999; border-radius: 9px; padding: 1px 7px; font-size: 8.5px; }
+.tag.ok { border-color: #6a6; color: #363; background: #eef8ee; }
+.tag.ko { border-color: #c77; color: #933; background: #fbeeee; }
+.tag.av { border-color: #c96; color: #864; background: #fdf6e8; }
+.item { display: flex; gap: 8px; border-bottom: 1px solid #e5e5e5; padding: 7px 0; align-items: center; }
+.item .txt { flex: 1; font-size: 10px; }
+.item .txt small { display: block; color: #888; font-size: 8.5px; margin-top: 2px; }
+.alerte { border: 1px solid #c77; background: #fbeeee; color: #933; border-radius: 4px; padding: 7px; font-size: 9.5px; margin: 8px 0; }
+.info { border: 1px solid #c96; background: #fdf6e8; color: #864; border-radius: 4px; padding: 7px; font-size: 9.5px; margin: 8px 0; }
+.note { color: #888; font-size: 8.5px; margin-top: 6px; }
+.photo { height: 150px; border: 2px dashed #aaa; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #888; font-size: 10px; gap: 6px; }
+.logo { text-align: center; margin: 26px 0 16px; }
+.logo .rond { width: 64px; height: 64px; border-radius: 50%; background: #6B3A2A; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+.logo div.nom { font-weight: bold; font-size: 14px; margin-top: 8px; }

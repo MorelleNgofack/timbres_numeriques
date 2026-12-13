@@ -1,0 +1,61 @@
+// Diagramme de cas d'utilisation — dossier d'analyse V2 (chapitre 14)
+// Génération : dot -Tpng -Gdpi=150 cas_utilisation.dot -o cas_utilisation.png
+digraph CasUtilisation {
+    rankdir=LR;
+    graph [fontname="Arial", fontsize=11, nodesep=0.12, ranksep=1.4, bgcolor="white"];
+    node  [fontname="Arial", fontsize=13];
+    edge  [fontname="Arial", fontsize=11, color="#555555", arrowhead=none];
+
+    // Acteurs
+    node [shape=box, style="rounded,filled", fillcolor="#6B3A2A", fontcolor="white", width=1.5];
+    visiteur    [label="Visiteur"];
+    utilisateur [label="Utilisateur\n(web ou appli mobile)"];
+    admin       [label="Administrateur"];
+    superadmin  [label="Super\nadministrateur"];
+    sources     [label="Sources externes\n(Commons, Wikidata…)", fillcolor="#8C8C8C"];
+
+    // Héritage entre acteurs (triangle vide)
+    edge [arrowhead=empty, style=solid, color="#6B3A2A", constraint=false];
+    utilisateur -> visiteur;
+    superadmin  -> admin;
+
+    subgraph cluster_systeme {
+        label="Système « Boutique de Timbres » — site web + API + application Flutter";
+        labeljust=l; style="rounded"; color="#6B3A2A"; fontcolor="#6B3A2A";
+        node [shape=ellipse, style=filled, fillcolor="#FAF3EB", fontcolor="#222222", width=2.3];
+
+        uc_cat   [label="Consulter le catalogue"];
+        uc_rech  [label="Rechercher\n(pays, année, continent…)"];
+        uc_insc  [label="Créer un compte"];
+        uc_conn  [label="Se connecter"];
+        uc_fav   [label="Gérer ses favoris"];
+        uc_photo [label="Photographier un timbre\n(application mobile)", fillcolor="#FFF6DD"];
+        uc_soum  [label="Soumettre un timbre", fillcolor="#FFF6DD"];
+        uc_stat  [label="Consulter le statut\nde ses soumissions", fillcolor="#FFF6DD"];
+
+        uc_trait [label="Traiter une soumission\n(accepter / refuser + motif)", fillcolor="#FFF6DD"];
+        uc_doub  [label="Contrôler les doublons", fillcolor="#FFF6DD"];
+        uc_imp   [label="Rechercher et importer\ndepuis plusieurs sources", fillcolor="#FFF6DD"];
+        uc_valid [label="Valider les timbres importés"];
+        uc_catad [label="Administrer le catalogue\n(timbres, pays)"];
+        uc_users [label="Gérer les utilisateurs\n(bloquer, supprimer, réinit. mot de passe)"];
+        uc_admins[label="Gérer les comptes\nadministrateurs"];
+    }
+
+    // Liens acteur — cas : ils placent les acteurs à gauche et les cas à droite
+    edge [arrowhead=none, style=solid, color="#555555", constraint=true];
+    visiteur -> uc_cat; visiteur -> uc_rech; visiteur -> uc_insc;
+    utilisateur -> uc_conn; utilisateur -> uc_fav; utilisateur -> uc_soum; utilisateur -> uc_stat;
+
+    admin -> uc_trait; admin -> uc_imp; admin -> uc_valid; admin -> uc_catad; admin -> uc_users;
+    superadmin -> uc_admins;
+    uc_imp -> sources [dir=none, style=dashed, constraint=false];
+
+    // Relations entre cas : include / extend (pointillés)
+    edge [style=dashed, arrowhead=vee, color="#6B3A2A", fontcolor="#6B3A2A", constraint=false];
+    uc_soum  -> uc_conn  [label="«include»"];
+    uc_fav   -> uc_conn  [label="«include»"];
+    uc_photo -> uc_soum  [label="«extend»"];
+    uc_trait -> uc_doub  [label="«include»"];
+    uc_imp   -> uc_doub  [label="«include»"];
+}
